@@ -1,0 +1,111 @@
+/* Anggaran Rumah — tema terang, angka besar, satu kolom di ponsel. */
+* { box-sizing: border-box; }
+:root {
+  --bg: #faf7f1;
+  --card: #ffffff;
+  --ink: #1c2b21;
+  --muted: #5f6f63;
+  --line: #e3ddd2;
+  --green: #1a5c3a;
+  --green-soft: #e3f0e8;
+  --amber: #b45309;
+  --amber-soft: #fdf0d8;
+  --red: #b42318;
+  --red-soft: #fdecea;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.site-head { background: var(--green); position: sticky; top: 0; z-index: 5; }
+.head-in { display: flex; align-items: center; gap: 24px; min-height: 56px; flex-wrap: wrap; }
+.brand { color: #fff; font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: .2px; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a {
+  color: #d6e8dc; text-decoration: none; padding: 8px 12px; border-radius: 8px;
+  font-weight: 600; font-size: 15px;
+}
+nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+nav a.active { background: #fff; color: var(--green); }
+#app { padding: 28px 20px 40px; }
+.hero { margin: 8px 0 20px; }
+.eyebrow { color: var(--green); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; margin: 0 0 6px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+h3 { font-size: 17px; margin: 0 0 4px; }
+.lede { color: var(--muted); font-size: 17px; max-width: 720px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stat span { color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.stat strong { display: block; font-size: 22px; margin: 4px 0 2px; }
+.stat small { color: var(--muted); font-size: 13px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+.two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.two-col .panel { margin-bottom: 0; }
+.bar-row { margin-bottom: 14px; }
+.bar-head, .bar-foot { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.bar-head span:first-child { font-weight: 600; }
+.bar-foot { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.bar { height: 12px; background: #eee9dd; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.bar.big { height: 16px; }
+.bar-fill { height: 100%; background: var(--green); border-radius: 999px; }
+.bar-fill.warn { background: var(--amber); }
+.bar-fill.over { background: var(--red); }
+.over-text { color: var(--red); font-weight: 700; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tbl th, .tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.tbl .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.link { color: var(--green); font-weight: 700; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+.muted { color: var(--muted); font-size: 14px; }
+.goal-mini { margin-bottom: 14px; }
+.goal-mini > span:first-child { font-weight: 700; }
+.goal-mini > span:last-child { font-size: 13px; color: var(--muted); }
+.goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.goal-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.goal-card strong { font-size: 18px; }
+.btn {
+  background: var(--green); color: #fff; border: 0; border-radius: 9px;
+  padding: 11px 18px; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.btn:hover { background: #14482e; }
+.btn.small { padding: 8px 14px; font-size: 14px; }
+.del { background: none; border: 1px solid var(--line); border-radius: 7px; color: var(--red); cursor: pointer; padding: 4px 9px; font-size: 13px; }
+.del:hover { background: var(--red-soft); }
+.field { display: block; margin-bottom: 16px; }
+.field > span { display: block; font-weight: 700; margin-bottom: 6px; }
+.field small { color: var(--muted); font-weight: 400; }
+input[type="number"], input[type="text"], input[type="date"], select {
+  width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid #c9c2b2;
+  border-radius: 8px; background: #fff; color: var(--ink);
+}
+input[type="range"] { width: 100%; accent-color: var(--green); }
+.sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.calc-total { font-weight: 700; padding: 10px 12px; border-radius: 8px; background: var(--green-soft); }
+.calc-total.bad { background: var(--red-soft); color: var(--red); }
+.calc-total.good { background: var(--green-soft); color: var(--green); }
+.calc-result { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 6px; }
+.calc-line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.calc-line strong { font-variant-numeric: tabular-nums; }
+.verdict { font-weight: 700; color: var(--green); }
+.toolbar { margin-bottom: 12px; }
+.toolbar label { font-weight: 700; }
+.toolbar select { width: auto; margin-left: 8px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.form-grid label { font-weight: 700; font-size: 14px; }
+.form-grid input, .form-grid select { margin-top: 5px; }
+.site-foot { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  h1 { font-size: 25px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .two-col, .goals, .sliders, .form-grid { grid-template-columns: 1fr; }
+  .head-in { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  nav a { padding: 6px 9px; font-size: 14px; }
+  .tbl { font-size: 14px; }
+}
